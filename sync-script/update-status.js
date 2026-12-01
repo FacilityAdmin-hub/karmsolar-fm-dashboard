@@ -222,7 +222,7 @@ async function main() {
     );
     await sendTeamEmail(
       token,
-      `Ticket status updated: ${ticketId} → ${status}`,
+      `Ticket status updated: ${ticketId} — ${String(title).trim()} → ${status}`,
       `<p>A ticket's status was changed.</p>
 <p><b>Ticket number:</b> ${esc(ticketId)}<br>
 <b>Subject:</b> ${esc(title)}<br>
