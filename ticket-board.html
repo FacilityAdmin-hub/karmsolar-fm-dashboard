@@ -519,7 +519,7 @@ async function updateStatus(id, newStatus, selectEl){
     const res = await fetch(PROXY_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'update-status', ticketId: id, status: newStatus })
+      body: JSON.stringify({ action: 'update-status', ticketId: id, status: newStatus, title: previous ? previous['Title'] : '' })
     });
     if (!res.ok){ throw new Error(await res.text()); }
     if (previous) previous['Status'] = newStatus;
