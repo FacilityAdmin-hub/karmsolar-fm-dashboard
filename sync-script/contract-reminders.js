@@ -27,6 +27,8 @@ const NOTIFY = (process.env.CONTRACT_NOTIFY_EMAILS || 'hussien.magdy@karmsolar.c
 const RENT_LEAD_DAYS = +(process.env.RENT_LEAD_DAYS || 7);
 const EXPIRY_LEAD_DAYS = +(process.env.EXPIRY_LEAD_DAYS || 30);
 const DRY_RUN = /^(1|true|yes)$/i.test(process.env.DRY_RUN || '');
+// TEST: send one sample of each reminder (the next rent payment and the next expiry, however far away), marked [TEST]; nothing is remembered as sent.
+const TEST = /^(1|true|yes)$/i.test(process.env.TEST_SEND || '');
 const DASHBOARD_URL = 'https://facilityadmin-hub.github.io/karmsolar-fm-dashboard/';
 const DAY = 864e5;
 
@@ -99,7 +101,7 @@ async function sendMail(token, subject, html, ics, icsName) {
 }
 
 /* what is due: rent payments within RENT_LEAD_DAYS, expiries within EXPIRY_LEAD_DAYS */
-function plan(today) {
+function plan(today, wide) {
   const { H, ix, rows } = readContracts(); const out = [];
   rows.forEach(c => {
     const name = txt(c[ix.name]), desc = txt(c[ix.desc]), start = day(c[ix.start]), end = day(c[ix.end]);
@@ -107,10 +109,10 @@ function plan(today) {
     if (end && end < today) return;                         // expired: nothing to remind
     if (start && amount) {
       const dues = []; for (let k = 0, d = start; k < 600 && (!end || d <= end); k++, d = addMonths(start, k * n)) dues.push(d);
-      dues.forEach((d, k) => { const left = Math.round((d - today) / DAY); if (left < 0 || left > RENT_LEAD_DAYS) return;
+      dues.forEach((d, k) => { const left = Math.round((d - today) / DAY); if (left < 0 || (!wide && left > RENT_LEAD_DAYS)) return;
         out.push({ kind: 'rent', key: 'rent|' + id + '|' + iso(d), c, H, ix, name, desc, date: d, left, n, amount, next: dues.slice(k + 1, k + 4), end }); });
     }
-    if (end) { const left = Math.round((end - today) / DAY); if (left >= 0 && left <= EXPIRY_LEAD_DAYS) out.push({ kind: 'expiry', key: 'expiry|' + id + '|' + iso(end), c, H, ix, name, desc, date: end, left, n, amount, end }); }
+    if (end) { const left = Math.round((end - today) / DAY); if (left >= 0 && (wide || left <= EXPIRY_LEAD_DAYS)) out.push({ kind: 'expiry', key: 'expiry|' + id + '|' + iso(end), c, H, ix, name, desc, date: end, left, n, amount, end }); }
   });
   return out;
 }
@@ -138,17 +140,18 @@ function compose(x) {
 async function main() {
   const now = new Date(Date.now() + 2 * 3600e3); const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
   let state = { sent: {} }; try { state = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')); state.sent = state.sent || {}; } catch (e) {}
-  const todo = plan(today).filter(x => !state.sent[x.key]);
+  let todo = plan(today).filter(x => !state.sent[x.key]);
+  if (TEST) { const w = plan(today, true).sort((a, b) => a.date - b.date); todo = ['rent', 'expiry'].map(k => w.find(x => x.kind === k)).filter(Boolean); console.log('TEST: sending one sample of each reminder, marked [TEST].'); }
   console.log(`Today ${iso(today)}: ${todo.length} reminder(s) to send (${todo.filter(x => x.kind === 'rent').length} rent, ${todo.filter(x => x.kind === 'expiry').length} expiry). Recipients: ${NOTIFY.join(', ')}`);
   if (!todo.length) return;
   if (DRY_RUN) { todo.forEach(x => { const m = compose(x); console.log('-', m.subject); }); return; }
   const token = await getToken(); let sent = 0;
   for (const x of todo) {
-    const m = compose(x);
+    const m = compose(x); if (TEST) m.subject = '[TEST] ' + m.subject;
     try {
       const onCal = await createEvent(token, x.date, m.cal, m.html, m.remind);
       await sendMail(token, m.subject, m.html + (onCal ? '<p style="color:#666;font-size:12px">A calendar invite for this date was sent separately.</p>' : ''), onCal ? null : icsFor(x.key.replace(/[^a-z0-9]+/gi, '-'), x.date, m.cal, m.calText), (x.kind === 'rent' ? 'rent-due-' : 'contract-expiry-') + iso(x.date) + '.ics');
-      state.sent[x.key] = new Date().toISOString(); sent++; console.log('Sent:', m.subject);
+      if (!TEST) state.sent[x.key] = new Date().toISOString(); sent++; console.log('Sent:', m.subject);
     } catch (e) { console.log('Failed:', m.subject, '-', e.message); }
   }
   // forget reminders older than 2 years so the file stays small
