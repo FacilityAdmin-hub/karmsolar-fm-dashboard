@@ -12,6 +12,10 @@ on:
         description: 'Only list the reminders, send nothing'
         type: boolean
         default: false
+      test_send:
+        description: 'Send one TEST email of each kind (next rent payment + next expiry) to the team'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -49,6 +53,7 @@ jobs:
           INDEX_HTML_PATH: ${{ github.workspace }}/index.html
           REMINDER_STATE_PATH: ${{ github.workspace }}/data-branch/contract-reminders.json
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          TEST_SEND: ${{ github.event.inputs.test_send || 'false' }}
         run: node contract-reminders.js
 
       - name: Remember what was sent
