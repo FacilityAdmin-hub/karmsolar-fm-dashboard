@@ -1,0 +1,72 @@
+name: Contract reminders (rent due and expiry)
+
+# Every morning (07:20 Cairo): emails + calendar invites to the FM team for rent payments due within 7 days
+# and contracts expiring within 30 days. Run it by hand from the Actions tab; tick "dry run" to only list
+# what would be sent.
+on:
+  schedule:
+    - cron: '20 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only list the reminders, send nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# shares the data-branch writer group with the sync, so pushes never race
+concurrency:
+  group: sync-writer
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare data branch
+        run: |
+          git config user.name "dashboard-sync-bot"
+          git config user.email "actions@github.com"
+          git fetch --depth 1 origin data
+          git worktree add --detach data-branch FETCH_HEAD
+
+      - name: Send reminders
+        working-directory: sync-script
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          INDEX_HTML_PATH: ${{ github.workspace }}/index.html
+          REMINDER_STATE_PATH: ${{ github.workspace }}/data-branch/contract-reminders.json
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: node contract-reminders.js
+
+      - name: Remember what was sent
+        working-directory: data-branch
+        run: |
+          if [ -n "$(git status --porcelain -- contract-reminders.json)" ]; then
+            git add contract-reminders.json
+            git commit -q -m "Contract reminders sent $(date -u +'%Y-%m-%d')"
+            for i in 1 2 3 4 5 6; do
+              if git push origin HEAD:data; then echo "Saved."; exit 0; fi
+              echo "Push rejected, retrying on top of the latest data branch ($i)..."
+              cp contract-reminders.json /tmp/cr.json
+              git fetch --depth 1 origin data && git reset -q --hard FETCH_HEAD
+              cp /tmp/cr.json contract-reminders.json && git add contract-reminders.json
+              git commit -q -m "Contract reminders sent $(date -u +'%Y-%m-%d')" || true
+              sleep $((RANDOM % 5 + 2))
+            done
+            exit 1
+          else
+            echo "Nothing new to remember."
+          fi
