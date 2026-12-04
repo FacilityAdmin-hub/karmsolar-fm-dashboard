@@ -1,4 +1,17 @@
 {
- "sent": {},
- "updated": "2026-12-03T16:39:40.244Z"
+ "sent": {
+  "expiry|الغردقه|nma office rent|mercury||2026-01-01|90000|2026-12-31": "2026-12-04T14:02:10.228Z",
+  "expiry|image|mpc3002|karmsolar|downtown|2026-01-01|3750|2026-12-31": "2026-12-04T14:02:10.586Z",
+  "expiry|image|mpc3002|venus||2026-01-01|2700|2026-12-31": "2026-12-04T14:02:10.864Z",
+  "expiry|image|mpc5502|saturn||2026-01-01|2700|2026-12-31": "2026-12-04T14:02:11.508Z",
+  "expiry|image|mpc3500|karmpower|arkan mall|2026-01-01|1950|2026-12-31": "2026-12-04T14:02:11.836Z",
+  "expiry|image|mpc3002|sand||2026-05-03|3750|2026-12-31": "2026-12-04T14:02:12.135Z",
+  "expiry|image|mpc2503|sahl hashish||2026-01-01|2700|2026-12-31": "2026-12-04T14:02:12.492Z",
+  "expiry|image|mpc3002|karmbuilding||2026-01-01|3750|2026-12-31": "2026-12-04T14:02:12.819Z",
+  "expiry|image|mpc3003|jupiter||2026-01-01|2550|2026-12-31": "2026-12-04T14:02:13.120Z",
+  "expiry|image|mpc2003|karmpower|eden plaza mall|2026-01-01|2700|2026-12-31": "2026-12-04T14:02:13.494Z",
+  "rent|d5m|d5m 2nd apartment rent|jupiter||2026-09-06|21630|2026-12-06": "2026-12-04T14:02:13.890Z",
+  "rent|ramla|ramla apartment rent|jupiter||2026-10-11|20600|2026-12-11": "2026-12-04T14:02:14.178Z"
+ },
+ "updated": "2026-12-04T14:02:14.178Z"
 }
