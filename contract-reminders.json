@@ -11,7 +11,9 @@
   "expiry|image|mpc3003|jupiter||2026-01-01|2550|2026-12-31": "2026-12-04T14:02:13.120Z",
   "expiry|image|mpc2003|karmpower|eden plaza mall|2026-01-01|2700|2026-12-31": "2026-12-04T14:02:13.494Z",
   "rent|d5m|d5m 2nd apartment rent|jupiter||2026-09-06|21630|2026-12-06": "2026-12-04T14:02:13.890Z",
-  "rent|ramla|ramla apartment rent|jupiter||2026-10-11|20600|2026-12-11": "2026-12-04T14:02:14.178Z"
+  "rent|ramla|ramla apartment rent|jupiter||2026-10-11|20600|2026-12-11": "2026-12-04T14:02:14.178Z",
+  "expiry|image|mpc5502|saturn|mazar mall|2026-01-01|2700|2026-12-31": "2026-12-06T14:28:12.280Z",
+  "expiry|image|mpc3003|jupiter|d5m|2026-01-01|2550|2026-12-31": "2026-12-06T14:28:12.740Z"
  },
- "updated": "2026-12-04T14:02:14.178Z"
+ "updated": "2026-12-06T14:28:12.740Z"
 }
