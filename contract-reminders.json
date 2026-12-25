@@ -2,7 +2,27 @@
  "sent": {
   "expiry|الغردقه|nma office rent|mercury||2026-01-01|90000|2026-12-31": "2026-12-19T10:49:53.349Z",
   "rent|kb apartment|kb apartment rent d5m|karmbuilding||2026-09-24|15450|2026-12-24": "2026-12-19T10:49:53.753Z",
-  "rent|marsa allam|marsa allam appartment rent (new project)|mercury||2026-07-27|15450|2026-12-27": "2026-12-20T10:54:07.154Z"
+  "rent|marsa allam|marsa allam appartment rent (new project)|mercury||2026-07-27|15450|2026-12-27": "2026-12-20T10:54:07.154Z",
+  "rent|arkan|arkan appartement rent|karmpower||2026-05-01|15464|2027-01-01": "2026-12-25T12:18:31.905Z",
+  "rent|district 5|district 5 appartment rent|jupiter||2026-09-01|22000|2027-01-01": "2026-12-25T12:18:32.263Z",
+  "rent|sahl hashish|sahl hashis appartment rent|sahl hashish||2026-04-01|17536|2027-01-01": "2026-12-25T12:18:32.628Z",
+  "rent|wady el natron|wady el natron appartment rent|karmpower||2026-07-01|7500|2027-01-01": "2026-12-25T12:18:32.938Z",
+  "rent|sand|sand appartment rent|saturn||2025-05-01|58000|2027-01-01": "2026-12-25T12:18:33.466Z",
+  "rent|saturn|appartment rental|saturn||2026-11-01|25450|2027-01-01": "2026-12-25T12:18:33.763Z",
+  "rent|ismailia|rental 4th floor appartment|karmsolar|downtown|2024-04-01|130000|2027-01-01": "2026-12-25T12:18:34.150Z",
+  "rent|ismailia|rental 3rd floor appartment|karmsolar|downtown|2024-04-01|27600|2027-01-01": "2026-12-25T12:18:34.460Z",
+  "rent|ismailia|rental 5th floor appartment|karmsolar|downtown|2025-04-01|216000|2027-01-01": "2026-12-25T12:18:34.949Z",
+  "rent|image|mpc3002|karmsolar|downtown|2027-01-01|3750|2027-01-01": "2026-12-25T12:18:35.303Z",
+  "rent|image|mpc3002|venus||2027-01-01|2700|2027-01-01": "2026-12-25T12:18:35.673Z",
+  "rent|image|mpc5502|saturn|mazar mall|2027-01-01|2700|2027-01-01": "2026-12-25T12:18:36.058Z",
+  "rent|image|mpc3500|karmpower|arkan mall|2027-01-01|1950|2027-01-01": "2026-12-25T12:18:36.458Z",
+  "rent|image|mpc3002|sand||2027-01-01|3750|2027-01-01": "2026-12-25T12:18:36.776Z",
+  "rent|image|mpc2503|sahl hashish||2027-01-01|2700|2027-01-01": "2026-12-25T12:18:37.075Z",
+  "rent|image|mpc3002|karmbuilding||2027-01-01|3750|2027-01-01": "2026-12-25T12:18:37.398Z",
+  "rent|image|mpc3003|jupiter|d5m|2027-01-01|2550|2027-01-01": "2026-12-25T12:18:37.824Z",
+  "rent|image|mpc2003|karmpower|eden plaza mall|2027-01-01|2700|2027-01-01": "2026-12-25T12:18:38.130Z",
+  "rent|dakhla|dakhla aparment rent|uranus||2026-07-01|7210|2027-01-01": "2026-12-25T12:18:38.462Z",
+  "rent|busy bees|housekeeping h.q new compny|karmpower|hq|2026-10-01|137737|2027-01-01": "2026-12-25T12:18:38.779Z"
  },
- "updated": "2026-12-20T10:54:07.154Z"
+ "updated": "2026-12-25T12:18:38.779Z"
 }
